@@ -1,0 +1,60 @@
+{
+  "name": "100k1-game",
+  "version": "1.0.0",
+  "description": "Russian game show '100 к 1' web implementation",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build": "esbuild js/app.js --bundle --outfile=dist/bundle.js --format=iife",
+    "build:watch": "esbuild js/app.js --bundle --outfile=dist/bundle.js --format=iife --watch",
+    "dev": "esbuild js/app.js --bundle --outfile=dist/bundle.js --format=iife --watch",
+    "prod": "esbuild js/app.js --bundle --outfile=dist/bundle.js --format=iife --minify --sourcemap",
+    "electron": "npm run prod && electron .",
+    "pack:win": "npm run prod && electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.local.game100k1",
+    "productName": "100-k-1",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/**/*",
+      "js/**/*",
+      "index-prod.html",
+      "index.html",
+      "styles.css",
+      "demo.json",
+      "bmp/**",
+      "sounds/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.games"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dontsovcmc/100_k_1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dontsovcmc/100_k_1/issues"
+  },
+  "homepage": "https://github.com/dontsovcmc/100_k_1#readme",
+  "devDependencies": {
+    "esbuild": "^0.27.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  }
+}
